@@ -1,387 +1,571 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Henry Czarnecki | Structural &amp; Mechanical Engineering</title>
-  <meta name="description" content="Henry Czarnecki: physics student at the University of Chicago working on spacecraft structures, precision mechanical design, and quantum hardware. JPL, PULSE-A CubeSat, Zhong Quantum Lab." />
-  <meta name="author" content="Henry Czarnecki" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henry Czarnecki | Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Henry Czarnecki, B.S. Physics at the University of Chicago. Lead Structural Engineer on the PULSE-A CubeSat and Mechatronics Intern at NASA JPL in 2026.">
+  <meta name="author" content="Henry Czarnecki">
+  <meta name="theme-color" content="#232b33">
+  <link rel="canonical" href="https://hczarne.github.io/">
 
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Henry Czarnecki | Engineering Portfolio" />
-  <meta property="og:description" content="Spacecraft structures, precision mechanical design, and quantum hardware." />
-  <meta property="og:url" content="https://hczarne.github.io/" />
-  <meta property="og:image" content="https://hczarne.github.io/assets/pulse-a-cad.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Henry Czarnecki | Engineering Portfolio">
+  <meta property="og:description" content="Lead Structural Engineer on the PULSE-A CubeSat. B.S. Physics, University of Chicago.">
+  <meta property="og:url" content="https://hczarne.github.io/">
+  <meta property="og:image" content="https://hczarne.github.io/assets/link-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rendering of the PULSE-A satellite in orbit beside the name Henry Czarnecki">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23e6edf3' text-anchor='middle'%3EHC%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23232b33'/%3E%3Cpath d='M32 0h32v64H32z' fill='%23d9662b'/%3E%3Ctext x='32' y='43' font-family='Carlito,Calibri,Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EHC%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/carlito-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/carlito-400.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Henry Czarnecki",
+    "url": "https://hczarne.github.io/",
+    "email": "mailto:henryczarnecki@uchicago.edu",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Chicago" },
+    "sameAs": ["https://www.linkedin.com/in/henry-czarnecki-11759829b"]
+  }
+  </script>
 
   <style>
+    /* Same typeface family, slate and orange as the portfolio PDF */
+    @font-face { font-family: "Carlito"; font-weight: 400; font-display: swap; src: url("assets/fonts/carlito-400.woff2") format("woff2"); }
+    @font-face { font-family: "Carlito"; font-weight: 700; font-display: swap; src: url("assets/fonts/carlito-700.woff2") format("woff2"); }
+
     :root {
-      --bg: #0d1117;
-      --bg-raised: #141a22;
-      --line: #232b36;
-      --line-strong: #2f3a48;
-      --text: #e6edf3;
-      --muted: #9aa7b5;
-      --faint: #6b7785;
-      --accent: #6cb6ff;
-      --max: 1040px;
-      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color-scheme: dark;
+      --slate: #232b33;
+      --deep: #1a2027;
+      --white: #ffffff;
+      --soft: #c3ced7;
+      --dim: #9fabb7;
+      --orange: #d9662b;
+      --orange-text: #ef8a50;
+      --line: #3d4853;
+      --edge: max(clamp(20px, 5vw, 64px), calc((100vw - 1240px) / 2));
+      --gap: clamp(68px, 7.4vw, 108px);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.6;
+      margin: 0; background: var(--slate); color: var(--white); overflow-x: clip;
+      font: 400 18px/1.5 "Carlito", Calibri, "Segoe UI", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    img, svg { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
-    img { max-width: 100%; height: auto; display: block; }
+    :focus-visible { outline: 3px solid var(--orange-text); outline-offset: 3px; }
+    figure, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    h1, h2, h3 { font-weight: 700; line-height: 1.05; text-wrap: balance; }
+    h2 { font-size: clamp(34px, 3.9vw, 52px); }
+    h3 { font-size: clamp(25px, 2.1vw, 30px); line-height: 1.15; }
+    p { color: var(--soft); max-width: 66ch; text-wrap: pretty; }
+    figcaption { color: var(--dim); font-size: 16px; line-height: 1.4; margin-top: 12px; }
+    figcaption b { color: var(--white); display: block; font-size: 19px; line-height: 1.3; }
+    .wrap { padding-inline: var(--edge); }
+    .org { color: var(--orange-text); font-weight: 700; }
+    .role { color: var(--white); font-size: 21px; }
+    .nb { white-space: nowrap; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 12px; z-index: 30; background: var(--white); color: var(--slate); padding: 8px 14px; }
 
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20; height: 64px; background: var(--slate); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    header a { text-decoration: none; padding-block: 12px; }
+    header nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 36px); }
+    header nav a { color: var(--soft); }
+    header nav a:hover { color: var(--white); }
+    header .go { background: var(--orange); color: #11161b; font-weight: 700; line-height: 1; padding: 12px 16px; border-radius: 3px; }
+    header .go:hover { background: var(--orange-text); color: #11161b; }
+    header .short { display: none; }
 
-    /* Nav */
-    .nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(13,17,23,0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav .wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px; gap: 16px;
-    }
-    .nav-name { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
-    .nav-links { display: flex; gap: 4px; }
-    .nav-links a {
-      text-decoration: none; color: var(--muted);
-      font-size: 14px; padding: 6px 10px; border-radius: 6px;
-    }
-    .nav-links a:hover { color: var(--text); background: var(--bg-raised); }
-
-    /* Labels */
-    .label {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 12px;
-    }
-
-    /* Hero */
-    .hero { padding: 88px 0 72px; border-bottom: 1px solid var(--line); }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center;
-    }
-    h1 {
-      font-size: 52px; line-height: 1.05; letter-spacing: -0.03em;
-      margin: 0 0 16px; font-weight: 700;
-    }
-    .role { font-size: 19px; color: var(--text); margin: 0 0 16px; font-weight: 500; }
-    .summary { color: var(--muted); margin: 0 0 28px; max-width: 520px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    /* First screen */
+    .hero { padding-block: clamp(36px, 5.4vw, 80px) clamp(36px, 4.8vw, 68px); }
+    h1 { font-size: clamp(54px, 9vw, 128px); line-height: .95; letter-spacing: -.02em; }
+    .facts { font-size: clamp(20px, 1.9vw, 27px); line-height: 1.3; margin-top: 16px; }
+    .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: clamp(26px, 2.8vw, 40px); }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 16px; border-radius: 8px;
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      border: 1px solid var(--line-strong); color: var(--text);
-      transition: border-color .15s, background .15s;
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; font-weight: 700; text-decoration: none;
+      border: 2px solid #697782; border-radius: 3px; transition: border-color .15s, background-color .15s;
     }
-    .btn:hover { border-color: var(--muted); }
-    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .btn.primary:hover { background: #ffffff; }
+    .btn:hover { border-color: var(--soft); }
+    .btn.main { background: var(--orange); border-color: var(--orange); color: #11161b; }
+    .btn.main:hover { background: var(--orange-text); border-color: var(--orange-text); }
+    .btn.pdf { min-height: 92px; padding: 14px 36px 14px 28px; gap: 22px; margin-right: 6px; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.1; }
+    .btn.pdf small { display: block; font-size: 18px; font-weight: 400; margin-top: 5px; }
+    .btn.pdf svg { flex: none; }
 
-    figure { margin: 0; }
-    .hero-fig img { height: auto;
-      border-radius: 10px; border: 1px solid var(--line);
-      aspect-ratio: 4 / 3; object-fit: cover; width: 100%;
-    }
-    figcaption { font-size: 13px; color: var(--faint); margin-top: 10px; }
+    /* Four roles */
+    .roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+    .roles li + li { border-left: 1px solid var(--line); }
+    .roles li > * { display: block; height: 100%; padding: 20px 18px 22px; text-decoration: none; line-height: 1.35; }
+    .roles li:first-child > * { padding-left: 0; }
+    .roles strong { display: block; font-size: 21px; }
+    .roles a:hover strong { color: var(--orange-text); }
+    .roles span { display: block; color: var(--soft); }
+    .roles small { display: block; color: var(--dim); font-size: 16px; }
 
-    /* Sections */
-    section.block { padding: 72px 0; border-bottom: 1px solid var(--line); }
-    h2 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 36px; font-weight: 600; }
+    /* Best skill */
+    .best { padding-top: var(--gap); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 80px); align-items: center; }
+    .best .lead { font-size: 21px; line-height: 1.4; margin-top: 20px; }
+    .steps { margin-top: 28px; border-top: 1px solid var(--line); }
+    .steps div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .steps dt { font-weight: 700; font-size: 21px; line-height: 1.25; }
+    .steps dd { color: var(--soft); }
+    .best .lesson { margin-top: 22px; }
+    .parts { grid-column: 1 / -1; margin-top: clamp(48px, 6vw, 80px); }
+    .parts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+    .parts img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-    /* Experience */
-    .xp { display: grid; gap: 0; }
-    .xp-item {
-      display: grid; grid-template-columns: 200px 1fr; gap: 32px;
-      padding: 28px 0; border-top: 1px solid var(--line);
-    }
-    .xp-item:first-child { border-top: none; padding-top: 0; }
-    .xp-meta { font-family: var(--mono); font-size: 13px; color: var(--faint); line-height: 1.7; }
-    .xp-meta .org { color: var(--muted); display: block; }
-    .xp h3 { margin: 0 0 2px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-    .xp .sub { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-    .xp ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-    .xp li { margin: 6px 0; }
-    .xp li::marker { color: var(--faint); }
-    .num { color: var(--text); font-weight: 500; }
+    /* PULSE-A opener */
+    .orbit { position: relative; margin-top: var(--gap); background: #000; min-height: min(56.25vw, 780px); display: flex; }
+    .orbit > img, .orbit > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    .orbit-text { position: relative; padding-block: clamp(56px, 7vw, 104px); max-width: calc(var(--edge) + min(39vw, 520px)); }
+    .orbit h2, .project h2 { font-size: clamp(48px, 6vw, 84px); line-height: .95; margin: 8px 0 12px; }
+    .orbit p + p { margin-top: 18px; }
+    .orbit .about { color: #dbe3e9; font-size: 19px; }
 
-    /* Projects */
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .card {
-      background: var(--bg-raised); border: 1px solid var(--line);
-      border-radius: 10px; overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: border-color .15s;
-    }
-    .card:hover { border-color: var(--line-strong); }
-    .card img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-bottom: 1px solid var(--line); }
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .card h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .card ul { margin: 0; padding-left: 16px; color: var(--muted); font-size: 14px; }
-    .card li { margin: 4px 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
-    .tag {
-      font-family: var(--mono); font-size: 11.5px; color: var(--muted);
-      border: 1px solid var(--line-strong); padding: 3px 8px; border-radius: 4px;
-    }
-    .card-link {
-      font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none;
-    }
-    .card-link:hover { text-decoration: underline; }
+    /* Text beside a figure */
+    .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4.5vw, 72px); padding-block: clamp(44px, 4.8vw, 68px); border-bottom: 1px solid var(--line); align-items: center; }
+    .row.wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+    .row.wide figure { grid-column: 1 / -1; }
+    .row h3 + p, .row p + p, .row p + ul { margin-top: 14px; }
+    .row.wide h3 + p { margin-top: 2px; }
+    .row li { position: relative; padding-left: 20px; margin-top: 8px; color: var(--soft); line-height: 1.4; }
+    .row li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 2px; background: var(--orange); }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: end; }
+    .pair.plots { align-items: start; }
+    .plot { overflow: visible; }
+    .plot text { fill: var(--soft); font-size: 13px; }
+    .hint { display: none; }
+    .zoom { display: block; cursor: zoom-in; }
+    .more { color: var(--orange-text); text-decoration: underline; text-underline-offset: 3px; }
+    .status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 72px); padding-block: clamp(36px, 4vw, 56px); }
+    .status h3 { font-size: 21px; }
+    .status p { margin-top: 6px; }
+
+    /* Zhong Lab and PASCAL 2 */
+    .project { padding-top: var(--gap); }
+    .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+    .intro.flip { grid-template-columns: minmax(0, 7.7fr) minmax(0, 4.3fr); column-gap: clamp(28px, 3vw, 44px); }
+    .intro p + p { margin-top: 16px; }
+    .intro .role + p { margin-top: 20px; }
+    .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3.5vw, 56px); margin-top: clamp(36px, 4.5vw, 64px); }
+    .specs strong { display: block; color: var(--white); font-size: clamp(34px, 3.5vw, 48px); line-height: 1; margin-bottom: 10px; }
+    .specs li { color: var(--soft); line-height: 1.4; text-wrap: balance; }
+    .photos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr); gap: 24px; margin-top: clamp(36px, 4.5vw, 64px); }
+
+    .photos img { width: 100%; aspect-ratio: 1.6; object-fit: cover; }
+    .photos figure + figure img { aspect-ratio: .9; object-position: 50% 80%; }
+    .callouts { position: relative; display: block; }
+    .callouts svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .callouts text { fill: var(--white); font-size: 31px; }
 
     /* Skills */
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .skills h3 { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
-    .skills p { margin: 0; color: var(--muted); font-size: 15px; }
+    .skills { padding-top: var(--gap); }
+    .skills dl { margin-top: 32px; border-top: 1px solid var(--line); }
+    .skills dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(16px, 4.5vw, 72px); padding: 15px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .skills dt { font-weight: 700; font-size: 22px; line-height: 1.2; }
+    .skills dd { color: var(--soft); }
 
     /* Contact */
-    .contact { padding: 80px 0; }
-    .contact h2 { margin-bottom: 12px; }
-    .contact p:not(.label) { color: var(--muted); margin: 0 0 24px; max-width: 520px; }
+    .contact { position: relative; margin-top: var(--gap); background: var(--deep); padding-block: clamp(64px, 8vw, 112px); overflow: hidden; }
+    .contact .art { position: absolute; right: max(-60px, calc(var(--edge) - 90px)); top: 50%; width: min(53vw, 800px); max-width: none; transform: translateY(-50%); opacity: .5; }
+    .contact > div { position: relative; max-width: 520px; }
+    .mail { display: inline-block; margin-top: 24px; font-size: clamp(24px, 2.7vw, 36px); font-weight: 700; line-height: 1.2; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 7px; overflow-wrap: anywhere; }
+    .mail:hover { color: var(--orange-text); }
+    footer { background: var(--deep); border-top: 1px solid var(--line); color: var(--dim); font-size: 16px; padding-block: 22px; }
 
-    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--faint); font-size: 13px; }
-    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    /* Enlarged figure */
+    dialog { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; background: var(--slate); color: var(--white); }
+    dialog::backdrop { background: rgb(10 13 16 / .86); }
+    dialog .pan { overflow: auto; max-width: 96vw; max-height: calc(94vh - 56px); padding: 0 24px 24px; }
+    dialog .pan img { max-width: none; width: max(min(90vw, 1560px), 940px); }
+    dialog .pan img.tall { width: auto; height: max(80vh, 760px); }
+    dialog button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; min-height: 56px; padding: 0 24px; cursor: pointer; display: block; margin-left: auto; }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .projects { grid-template-columns: 1fr 1fr; }
-      .skills { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1239px) { .btn { padding-inline: 15px; } }
+    @media (max-width: 1079px) {
+      .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roles li:nth-child(3) > * { padding-left: 0; }
+      .roles li:nth-child(3) { border-left: 0; }
+      .roles li:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .orbit { display: block; min-height: 0; background: var(--slate); }
+      .orbit > picture img { position: static; aspect-ratio: 16 / 10; height: auto; object-position: 74% 40%; }
+      .orbit-text { max-width: 760px; padding-block: 32px 8px; }
     }
-    @media (max-width: 640px) {
-      .hero { padding: 56px 0 48px; }
-      h1 { font-size: 40px; }
-      section.block { padding: 56px 0; }
-      .xp-item { grid-template-columns: 1fr; gap: 8px; }
-      .projects, .skills { grid-template-columns: 1fr; }
-      .nav-name { display: none; }
-      .nav .wrap { justify-content: center; }
+    @media (max-width: 719px) {
+      header .title, header .long { display: none; }
+      header .short { display: inline; }
+      header nav { flex: 1; }
+      header .go { margin-left: auto; }
+    }
+    @media (max-width: 859px) {
+      .best, .row, .row.wide, .intro, .intro.flip { grid-template-columns: minmax(0, 1fr); }
+      .best > figure { margin-top: 40px; }
+      .parts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .intro.flip > figure { order: 2; }
+      .intro > figure .cavity { max-width: min(460px, 100%); margin-inline: auto; }
+      .row.wide { row-gap: 14px; }
+      .row.wide figure { margin-top: 14px; }
+      .hint { display: block; }
+      .contact { display: grid; }
+      .contact .art { order: 2; position: static; transform: none; width: 100%; margin-top: 48px; }
+    }
+    @media (max-width: 599px) {
+      body { font-size: 17px; }
+      header { height: 56px; }
+      .btn.pdf { margin-right: 0; }
+      .buttons .btn { flex: 1; justify-content: center; }
+      .buttons .btn.main { flex: 1 0 100%; }
+      .callouts svg { display: none; }
+      .roles { grid-template-columns: minmax(0, 1fr); }
+      .roles li > *, .roles li:nth-child(3) > * { padding: 14px 0 15px; }
+      .roles li + li { border-left: 0; border-top: 1px solid var(--line); }
+      .steps div { grid-template-columns: 84px minmax(0, 1fr); }
+      .parts ul { gap: 22px 14px; }
+      .specs { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .photos, .status { grid-template-columns: minmax(0, 1fr); }
+      .skills dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .pair { gap: 18px; }
+      .plot text { font-size: 21px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      * { transition: none !important; }
+      * { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 
 <body>
-  <header class="nav">
-    <div class="wrap">
-      <a class="nav-name" href="#top">Henry Czarnecki</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <a class="org title" href="#main">Engineering portfolio</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="go" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener" aria-label="View full portfolio (PDF)"><span class="long">View full portfolio</span><span class="short">Portfolio</span></a>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="label">Structural &amp; Mechanical Engineering</p>
-          <h1>Henry Czarnecki</h1>
-          <p class="role">Physics, University of Chicago</p>
-          <p class="summary">
-            I design, analyze, and build hardware for spacecraft and precision experiments:
-            satellite structures, deployment mechanisms, optomechanical assemblies, and cryogenic
-            cavities. I take parts from CAD through FEA to the mill and into test.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener noreferrer">View Portfolio (PDF)</a>
-            <a class="btn" href="https://www.linkedin.com/in/henry-czarnecki-11759829b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn" href="mailto:henryczarne@gmail.com">Email</a>
+  <main id="main">
+
+    <!-- FIRST SCREEN -->
+    <section class="hero wrap">
+      <h1>Henry Czarnecki</h1>
+      <p class="facts">B.S. Physics, University of Chicago, expected June 2028</p>
+      <div class="buttons">
+        <a class="btn main pdf" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener">
+          <svg width="34" height="42" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h18l10 10v28H3zM21 2v10h10M10 21h14M10 28h14M10 35h8"/></svg>
+          <span>View full portfolio<small>PDF, 12 pages</small></span>
+        </a>
+        <a class="btn" href="mailto:henryczarnecki@uchicago.edu">Email</a>
+        <a class="btn" href="https://www.linkedin.com/in/henry-czarnecki-11759829b" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <ul class="roles">
+        <li><div>
+          <strong>NASA JPL</strong>
+          <span>Mechatronics Intern</span>
+          <small>June to August 2026<br>Work not cleared for release</small>
+        </div></li>
+        <li><a href="#pulse-a">
+          <strong>PULSE-A CubeSat</strong>
+          <span>Lead Structural Engineer</span>
+          <small>November 2024 to present</small>
+        </a></li>
+        <li><a href="#zhong-lab">
+          <strong>Zhong Quantum Lab</strong>
+          <span>Undergraduate Researcher</span>
+          <small>March 2025 to June 2026</small>
+        </a></li>
+        <li><a href="#pascal-2">
+          <strong>PASCAL 2 for NASA HASP</strong>
+          <span>Structures Responsible Engineer</span>
+          <small>October 2026 to present</small>
+        </a></li>
+      </ul>
+    </div>
+
+    <!-- BEST SKILL -->
+    <section class="best wrap" id="best-skill">
+      <div>
+        <h2>Best skill: taking a part from CAD to finished metal</h2>
+        <p class="lead">I took the PULSE-A bottom frame bracket through every step myself.</p>
+        <dl class="steps">
+          <div><dt>Model</dt><dd>Fusion 360, as part of the full 3U satellite assembly</dd></div>
+          <div><dt>Draw</dt><dd>GD&amp;T to ASME Y14.5-2018, with hole positions on my frame drawings held to 0.05 or 0.1 mm</dd></div>
+          <div><dt>Machine</dt><dd>Toolpaths in Fusion 360 CAM, then 6 setups on a Tormach 770</dd></div>
+          <div><dt>Inspect</dt><dd>Calipers, height gauge, and a <span class="nb">go/no-go</span> thread gauge</dd></div>
+        </dl>
+        <p class="lesson">Cutting it taught me something too. The cutout I drew for the electrical inhibit switches had a corner radius too tight to machine easily, and it needed to be larger.</p>
+      </div>
+      <figure>
+        <a class="zoom" href="assets/drawing-102.webp"><img src="assets/drawing-102.webp" width="912" height="707" loading="lazy" alt="Engineering drawing of a square frame bracket, 96 by 96 millimeters plus or minus 0.05, with a hole position tolerance of 0.1 millimeters to datums A, B and C"></a>
+        <figcaption>One view from my drawing of the PULSE-A top frame bracket. See also the <a class="more zoom-text" href="assets/drawing-103.webp" data-alt="Drawing of the CubeSat frame rails, 340.5 millimeters long, with hole positions held to 0.05 millimeters">frame rails</a> and <a class="more zoom-text" href="assets/drawing-111.webp" data-tall data-alt="Drawing of the Z face panel, 321.5 by 79.8 millimeters, with cutouts and hole position tolerances">Z face panel</a>.</figcaption>
+      </figure>
+
+      <div class="parts">
+        <h3>Parts I machined</h3>
+        <ul>
+          <li><figure>
+            <img src="assets/frame-bracket.webp" width="900" height="1125" loading="lazy" alt="Square machined aluminum bracket with four legs on a workbench, with frame rails behind it">
+            <figcaption><b>Bottom frame bracket</b>Cut in 6 setups on a Tormach 770</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/test-frame.webp" width="900" height="1125" loading="lazy" alt="Tall open aluminum CubeSat frame standing on a lab bench">
+            <figcaption><b>CubeSat test frame</b>Engineering model for PULSE-A, cut on a CNC mill and lathe</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/optical-bench-prototype.webp" width="900" height="1125" loading="lazy" alt="Aluminum baseplate with several small machined lens mounts">
+            <figcaption><b>Optical bench, prototype 1</b>Baseplate and lens mounts for the PULSE-A laser payload</figcaption>
+          </figure></li>
+          <li><figure>
+            <img src="assets/cavity-finished.webp" width="640" height="800" loading="lazy" alt="Finished copper cavity with round flanges on a lab shelf">
+            <figcaption><b>Quantum transduction cavity</b>OFHC copper, with spacers held to ±0.05 mm</figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PULSE-A -->
+    <div id="projects">
+    <section id="pulse-a">
+      <div class="orbit">
+        <picture>
+          <source media="(max-width: 599px)" srcset="assets/pulse-a-orbit-960.webp">
+          <img src="assets/pulse-a-orbit.webp" width="1920" height="1080" loading="lazy" alt="Rendering of the PULSE-A satellite in orbit, sending a red laser beam down to Earth">
+        </picture>
+        <div class="orbit-text wrap">
+          <p class="org">UChicago Space Program</p>
+          <h2>PULSE-A</h2>
+          <p class="role">Lead Structural Engineer</p>
+          <p class="about">A 3U CubeSat that will test a laser link from orbit to the ground, with data encoded in circular polarization. Selected through NASA’s CubeSat Launch Initiative, it is past critical design review and targeting a 2027 launch.</p>
+          <p class="about">I lead the structures subteam, from CAD and analysis through machining and test preparation.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <h3>The whole satellite in one model</h3>
+            <p>I built and maintain the integrated 3U model: the Gran Systems frame, vendor parts, and the avionics and payload teams’ designs. I also designed the battery board plate, sensor mounts, and payload box.</p>
+            <p>What drove the layout:</p>
+            <ul>
+              <li>Optical aperture faces the ground during passes</li>
+              <li>Magnetometer sits on a boom, away from torquer and battery currents</li>
+              <li>Fiber amplifier and laser driver mount to the frame to shed heat</li>
+              <li>Star tracker keeps a clear view past the deployed panels</li>
+              <li>Connectors face the removable side panel, so harnesses reconnect without unstacking</li>
+            </ul>
+          </div>
+          <figure>
+            <a class="zoom" href="assets/pulse-a-stack.webp"><img src="assets/pulse-a-stack.webp" width="1030" height="860" loading="lazy" alt="Labeled model of the satellite stack: antenna, sensors, batteries, power board, attitude control core, interface board, computer, payload controller and optical payload"></a>
+            <figcaption class="hint">Tap to enlarge</figcaption>
+          </figure>
+        </div>
+
+        <div class="row wide">
+          <h3>Interface conflicts caught before fabrication</h3>
+          <p>I mapped every connector, power path, and data line between the electronics stack, the payload box, and external hardware. The map exposed remove-before-flight connectors that would have faced walls, and missing pass-throughs for the fiber amplifier layer.</p>
+          <figure>
+            <a class="zoom" href="assets/pulse-a-interfaces.webp"><img src="assets/pulse-a-interfaces.webp" width="2048" height="1186" loading="lazy" alt="Interface map linking antennas, solar panels, inhibits and sensors to the PC/104 stack, and the stack to the lasers, mirror and detector in the payload box"></a>
+            <figcaption class="hint">Tap to enlarge</figcaption>
+          </figure>
+        </div>
+
+        <div class="row">
+          <div>
+            <h3>An optical bench built to hold alignment</h3>
+            <p>I designed the baseplate, lens mounts, and <span class="nb">payload-box</span> interface. Set screws adjust each mount for boresight calibration, and M2 fasteners tie the bench into the payload box.</p>
+            <p>The payload team owned the optical design and lens selection.</p>
+          </div>
+          <div class="pair">
+            <figure>
+              <img src="assets/optical-bench-cad.webp" width="1200" height="864" loading="lazy" alt="CAD model of the optical bench with lens mounts, a yellow collimator and a detector">
+              <figcaption>CAD of the optomechanical layer</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/optical-bench-final.webp" width="1200" height="900" loading="lazy" alt="Final machined aluminum optical bench with lens mounts">
+              <figcaption>Final machined design</figcaption>
+            </figure>
           </div>
         </div>
-        <figure class="hero-fig">
-          <img src="assets/idr-presentation.webp" alt="Henry presenting the PULSE-A optical payload configuration at a design review" width="1726" height="1294" />
-          <figcaption>Presenting the PULSE-A optical payload mechanical design at the Intermediate Design Review.</figcaption>
+
+        <div class="row">
+          <div>
+            <h3>Lens tolerances set by simulation</h3>
+            <p>A steering mirror with ±0.7° of range has to absorb pointing error, assembly misalignment, and thermal shift together.</p>
+            <p>I wrote a 100-trial Monte Carlo model in MATLAB. It moves each lens within its drawing tolerance (±0.05 mm, ±0.1° tilt), adds thermal shift over an 80 °C range, and solves for the mirror command that recenters the beam. Critical lens mounts got tighter tolerances as a result.</p>
+          </div>
+          <div class="pair plots">
+            <figure>
+              <svg class="plot" viewBox="0 0 300 290" role="img" aria-label="Simulated beam spot about 1.8 millimeters below the detector before correction">
+                <image href="assets/beam-before.webp" x="40" y="4" width="256" height="256" preserveAspectRatio="none"/>
+                <g text-anchor="end"><text x="33" y="25">3</text><text x="33" y="99">1</text><text x="33" y="174">−1</text><text x="33" y="248">−3</text></g>
+                <g text-anchor="middle"><text x="93" y="279">−2</text><text x="168" y="279">0 mm</text><text x="243" y="279">2</text></g>
+              </svg>
+              <figcaption>Median trial at 0.7° of pointing error, before correction</figcaption>
+            </figure>
+            <figure>
+              <svg class="plot" viewBox="0 0 300 290" role="img" aria-label="Simulated beam spot centered on the detector after correction">
+                <image href="assets/beam-after.webp" x="40" y="4" width="256" height="256" preserveAspectRatio="none"/>
+                <g text-anchor="end"><text x="33" y="34">1.5</text><text x="33" y="102">0.5</text><text x="33" y="171">−0.5</text><text x="33" y="239">−1.5</text></g>
+                <g text-anchor="middle"><text x="100" y="279">−1</text><text x="168" y="279">0 mm</text><text x="236" y="279">1</text></g>
+              </svg>
+              <figcaption>Same trial after the mirror corrects, closer view</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="status">
+          <div>
+            <h3>In progress</h3>
+            <p>ANSYS Mechanical structural model covering modal, static, and random vibration, plus the thermal vacuum test procedure for avionics, structures, and payload.</p>
+          </div>
+          <div>
+            <h3>Published</h3>
+            <p>Co-author, <a class="more" href="https://arxiv.org/abs/2506.20014" target="_blank" rel="noopener">Development of an Open-Source Spacecraft Bus for the PULSE-A CubeSat</a>, arXiv, 2025.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZHONG LAB -->
+    <section class="project wrap" id="zhong-lab">
+      <div class="intro">
+        <div>
+          <p class="org">University of Chicago</p>
+          <h2>Zhong Quantum Lab</h2>
+          <p class="role">Undergraduate Researcher</p>
+          <p>I worked with two graduate students on quantum transduction, which converts signals between microwave and optical frequencies. The goal was 70% efficiency.</p>
+          <p>I designed a copper cavity that supports both kinds of signal in one geometry, then machined it from OFHC copper on the lab’s Tormach. Swappable spacers tune the microwave mode, and the laser’s 2 THz sweep covers coarse optical tuning.</p>
+        </div>
+        <figure>
+          <img src="assets/cavity-cad.webp" width="906" height="992" loading="lazy" alt="CAD model of the copper cavity, a stacked cylinder between two round flanges" class="cavity">
+        </figure>
+      </div>
+      <ul class="specs">
+        <li><strong>6.2 GHz + 1550 nm</strong>Microwave and optical modes held in the same cavity</li>
+        <li><strong>±0.05 mm</strong>Spacer tolerance, which keeps the microwave mode within about 20 MHz, inside its 30 MHz tuning range</li>
+        <li><strong>0.4 K</strong>Cooldown temperature. Copper shrinks roughly 0.3% on the way, so the spacers are sized to compensate</li>
+      </ul>
+      <div class="photos">
+        <figure>
+          <img src="assets/cavity-machining.webp" width="1400" height="1054" loading="lazy" alt="Tormach CNC mill with its control screen showing a round part">
+          <figcaption>Machining the cavity on the Tormach</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/cavity-setup.webp" width="974" height="1294" loading="lazy" alt="Optical table full of fiber and instruments, with the copper cavity in front">
+          <figcaption>Full setup, shown at room temperature</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="block" id="experience">
-      <div class="wrap">
-        <p class="label">Experience</p>
-        <h2>Where I've worked</h2>
-
-        <div class="xp">
-          <article class="xp-item">
-            <div class="xp-meta">
-              <span class="org">NASA Jet Propulsion Laboratory</span>
-              2026
-            </div>
-            <div>
-              <h3>Structures Intern</h3>
-              <p class="sub">Deployable reflector antenna</p>
-              <ul>
-                <li>Built and ran an NX Nastran modal analysis of a multi-panel hexagonal reflector assembly with discrete inter-panel connections.</li>
-                <li>Modeled the panel assembly and boundary conditions in Siemens NX.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="xp-item">
-            <div class="xp-meta">
-              <span class="org">UChicago Space Program</span>
-              NASA CSLI · Present
-            </div>
-            <div>
-              <h3>Lead Structural Engineer, PULSE-A</h3>
-              <p class="sub">3U CubeSat targeting 2027 orbital deployment for circular-polarization experiments</p>
-              <ul>
-                <li>Lead a team of four on structural design, test planning, and manufacturing; present design updates at CSLI reviews with JPL and Fermilab engineers.</li>
-                <li>Cut structural mass by <span class="num">12%</span> through interface consolidation; defined and verified mechanical-electrical ICDs for the 3U bus.</li>
-                <li>Ran static and modal FEA in ANSYS Mechanical against a <span class="num">12 g</span> NASA GEVS quasi-static load; first natural frequency <span class="num">99.9 Hz</span> constrained.</li>
-                <li>Derived lens mount tolerances from the optical link budget (<span class="num">9.45 dB</span> margin) using a MATLAB pointing-error model and tolerance stack-up.</li>
-                <li>Designed the burn-wire deployment mechanism for the solar panels and antennas; writing the TVAC qualification plan for <span class="num">160 to 300 K</span> at <span class="num">10⁻⁵ torr</span> at Fermilab.</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="xp-item">
-            <div class="xp-meta">
-              <span class="org">Zhong Quantum Lab, UChicago</span>
-              Present
-            </div>
-            <div>
-              <h3>Undergraduate Researcher</h3>
-              <p class="sub">Optical and microwave cavities for quantum transduction</p>
-              <ul>
-                <li>Designed, wrote manufacturing workflows for, and CNC machined the copper cavity currently in use in the lab.</li>
-                <li>Iterated cavity geometry across <span class="num">4 prototypes</span>, raising coupling efficiency from <span class="num">12% to 38%</span>.</li>
-                <li>Machined cavity spacers to <span class="num">±0.05 mm</span>, corresponding to a ~<span class="num">20 MHz</span> resonance shift; designed around copper CTE at mK-scale stability.</li>
-              </ul>
-            </div>
-          </article>
+    <!-- PASCAL 2 -->
+    <section class="project wrap" id="pascal-2">
+      <div class="intro flip">
+        <figure>
+          <a class="zoom callouts" href="assets/pascal-2-labeled.webp">
+            <picture>
+              <source media="(max-width: 599px)" srcset="assets/pascal-2-model.webp">
+              <img src="assets/pascal-2.webp" width="1645" height="1070" loading="lazy" alt="Labeled model of the PASCAL 2 payload: an aluminum frame with cross braces holding a pump block, manifold, impactor, particle spectrometer and electronics">
+            </picture>
+            <svg viewBox="0 0 1645 1070" aria-hidden="true">
+              <g text-anchor="end"><text x="280" y="216">Pump block</text><text x="227" y="444">Logic board</text><text x="281" y="585">Power distribution</text></g>
+              <text x="1112" y="97">Manifold</text><text x="1308" y="250">Solenoid valve</text><text x="1360" y="474">Plunger mechanism</text><text x="1321" y="619">MOUDI</text><text x="1423" y="702">POPS</text>
+            </svg>
+          </a>
+          <figcaption class="hint">Tap to enlarge</figcaption>
+        </figure>
+        <div>
+          <p class="org">UChicago Space Program</p>
+          <h2>PASCAL 2</h2>
+          <p class="role">Structures Responsible Engineer</p>
+          <p>A balloon payload for NASA’s High Altitude Student Platform that collects stratospheric particles, 300 nm to 10 µm, for lab analysis. Proposal submitted November 2026, with flight readiness in July 2027.</p>
+          <p>I designed the 6061 aluminum square-tube frame, with <span class="nb">X-pattern</span> side braces and countersunk M5 joints. It carries the pump block, manifold, MOUDI impactor, POPS particle spectrometer, and avionics.</p>
         </div>
       </div>
+      <ul class="specs">
+        <li><strong>10 g and 5 g</strong>Vertical and horizontal shock it must survive while staying attached to its mounting plate</li>
+        <li><strong>98 N</strong>Tension in the worst bolt under those loads, with the frame bolted down at 8 points</li>
+        <li><strong>2 kg</strong>Allocation for mounting hardware, inside a 20 kg limit for the whole payload</li>
+      </ul>
+    </section>
+    </div>
+
+    <!-- SKILLS -->
+    <section class="skills wrap" id="skills">
+      <h2>Skills, and where I used them</h2>
+      <dl>
+        <div><dt>CNC mill and lathe</dt><dd>PULSE-A test frame and optical bench prototype, copper cavity for the Zhong Lab</dd></div>
+        <div><dt>Fusion 360, CAD and CAM</dt><dd>PULSE-A frame parts and toolpaths, copper cavity</dd></div>
+        <div><dt>GD&amp;T, ASME Y14.5-2018</dt><dd>PULSE-A frame bracket, rail, and panel drawings</dd></div>
+        <div><dt>Precision tolerancing</dt><dd>Monte Carlo model for the PULSE-A lenses, copper spacers held to ±0.05 mm</dd></div>
+        <div><dt>Thermal-mechanical design</dt><dd>Cavity sized for cooldown to 0.4 K, lens shift modeled over an 80 °C range</dd></div>
+        <div><dt>ANSYS Mechanical</dt><dd>PULSE-A modal, static, and random vibration model, in progress</dd></div>
+        <div><dt>NX and Nastran</dt><dd>NASA JPL</dd></div>
+        <div><dt>MATLAB and Python</dt><dd>Optical tolerance model, laser and magnetic field control scripts</dd></div>
+      </dl>
     </section>
 
-    <!-- Projects -->
-    <section class="block" id="projects">
-      <div class="wrap">
-        <p class="label">Selected Work</p>
-        <h2>Projects</h2>
-
-        <div class="projects">
-          <article class="card">
-            <img src="assets/pulse-a-cad.webp" alt="CAD model of the PULSE-A 3U CubeSat with deployed solar panels and antennas" width="1254" height="1132" loading="lazy" />
-            <div class="card-body">
-              <h3>PULSE-A Structure and Verification</h3>
-              <p>Full-stack layout and structural verification of a 3U CubeSat bus against launch and deployer constraints.</p>
-              <ul>
-                <li>12% structural mass reduction</li>
-                <li>&lt;0.5 mm payload-bus alignment</li>
-                <li>First mode 99.9 Hz (constrained)</li>
-              </ul>
-              <div class="tags"><span class="tag">ANSYS</span><span class="tag">Fusion 360</span><span class="tag">GEVS</span><span class="tag">ICDs</span></div>
-              <a class="card-link" href="Henry%20C%20Engineering%20Portfolio.pdf#page=2" target="_blank" rel="noopener noreferrer">Details in portfolio →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="assets/transduction-setup.webp" alt="Optical fiber and laser alignment setup for the quantum transduction experiment" width="1130" height="1500" loading="lazy" />
-            <div class="card-body">
-              <h3>Quantum Transduction Cavity</h3>
-              <p>Custom copper cavity and laser alignment for simultaneous optical and microwave resonance.</p>
-              <ul>
-                <li>Coupling efficiency 12% → 38%</li>
-                <li>±0.05 mm spacer tolerance</li>
-                <li>2 THz laser coarse-tuning sweep</li>
-              </ul>
-              <div class="tags"><span class="tag">CNC</span><span class="tag">Tolerancing</span><span class="tag">Cryogenic</span></div>
-              <a class="card-link" href="Henry%20C%20Engineering%20Portfolio.pdf#page=10" target="_blank" rel="noopener noreferrer">Details in portfolio →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <img src="assets/heatsink-thermal.webp" alt="ANSYS transient thermal simulation of a finned laser heatsink" width="1936" height="1452" loading="lazy" />
-            <div class="card-body">
-              <h3>Laser Heatsink Thermal Simulation</h3>
-              <p>Transient thermal analysis in ANSYS Mechanical of a prototype finned heatsink for a laser module.</p>
-              <div class="tags"><span class="tag">ANSYS</span><span class="tag">Transient Thermal</span><span class="tag">FEA</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="block" id="skills">
-      <div class="wrap">
-        <p class="label">Skills</p>
-        <h2>Tools and methods</h2>
-        <div class="skills">
-          <div>
-            <h3>Design</h3>
-            <p>Fusion 360, Siemens NX, GD&amp;T, tolerance stack-up, fabrication drawings, interface control documents</p>
-          </div>
-          <div>
-            <h3>Analysis</h3>
-            <p>ANSYS Mechanical (static, modal, thermal), NX Nastran, MATLAB, link budgets, thermal-mechanical design</p>
-          </div>
-          <div>
-            <h3>Fabrication &amp; Test</h3>
-            <p>CNC machining (Tormach, manual mill), Fusion CAM, TVAC test planning and prep, prototyping</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <p class="label">Contact</p>
+    <!-- CONTACT -->
+    <section class="contact wrap" id="contact">
+      <img class="art" src="assets/pulse-a-exploded.webp" width="1500" height="696" loading="lazy" alt="">
+      <div>
         <h2>Get in touch</h2>
-        <p>I'm interested in roles in spacecraft structures, mechanical design, and hardware for physics experiments.</p>
-        <div class="actions">
-          <a class="btn primary" href="mailto:henryczarne@gmail.com">henryczarne@gmail.com</a>
-          <a class="btn" href="https://www.linkedin.com/in/henry-czarnecki-11759829b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="btn" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener noreferrer">Portfolio (PDF)</a>
+        <a class="mail" href="mailto:henryczarnecki@uchicago.edu">henryczarnecki@uchicago.edu</a>
+        <div class="buttons">
+          <a class="btn main pdf" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener">
+            <svg width="34" height="42" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h18l10 10v28H3zM21 2v10h10M10 21h14M10 28h14M10 35h8"/></svg>
+            <span>View full portfolio<small>PDF, 12 pages</small></span>
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/henry-czarnecki-11759829b" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>© <span id="year">2026</span> Henry Czarnecki</span>
-      <span>Chicago, IL</span>
-    </div>
-  </footer>
+  <footer class="wrap">Henry Czarnecki, Chicago, IL</footer>
 
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <dialog id="viewer" aria-label="Enlarged figure">
+    <button type="button">Close</button>
+    <div class="pan"><img alt=""></div>
+  </dialog>
+
+  <script>
+  {
+    // Enlarge figures
+    const viewer = document.getElementById('viewer'), big = viewer.querySelector('img');
+    if (viewer.showModal) {
+      document.querySelectorAll('a.zoom, a.zoom-text').forEach(a => a.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        const im = a.querySelector('img');
+        big.src = a.href; big.alt = im ? im.alt : a.dataset.alt;
+        big.classList.toggle('tall', 'tall' in a.dataset);
+        viewer.showModal();
+      }));
+      viewer.addEventListener('click', e => { if (e.target !== big) viewer.close(); });
+    }
+  }
+  </script>
 </body>
 </html>
