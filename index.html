@@ -150,6 +150,9 @@
     .pair.plots { align-items: start; }
     .plot { overflow: visible; }
     .plot text { fill: var(--soft); font-size: 13px; }
+    .stack { display: grid; gap: 32px; }
+    .row:has(.stack) { align-items: start; }
+    .stack img { width: 100%; }
     .compare { width: 100%; border-collapse: collapse; }
     .compare th, .compare td { padding: 13px 0 13px 24px; border-bottom: 1px solid var(--line); color: var(--soft); font-weight: 400; line-height: 1.3; text-align: right; white-space: nowrap; }
     .compare thead > tr > * { padding-block: 0 10px; color: var(--dim); font-size: 16px; }
@@ -393,6 +396,11 @@
             <p>I shook the full 3U model in Ansys Mechanical at NASA’s GEVS protoflight level, 14.1 Grms. The circuit boards and attitude control unit were held only by four 3 mm rods, so the stack swung at 90 Hz. In the linear model, the rods reached about five times the yield strength of common A2-70 stainless steel.</p>
             <p>I tied the rods to the frame with two aluminum brackets, switched them from steel to titanium, and clamped aluminum spacers between the parts. Then I reran the same load. Three of the four boards now clear the side panels.</p>
           </div>
+          <div class="stack">
+            <figure>
+              <a class="zoom" href="assets/vibration-mode-shape.webp"><img src="assets/vibration-mode-shape.webp" width="1600" height="895" loading="lazy" alt="Ansys mode shape of the original satellite. The circuit boards inside show red, meaning they move the most, while the frame stays blue"></a>
+              <figcaption>Original design at 92 Hz, motion exaggerated. Red moves most.</figcaption>
+            </figure>
           <figure>
             <table class="compare">
               <thead><tr><td></td><th scope="col">Baseline</th><th scope="col">Redesign</th></tr></thead>
@@ -406,6 +414,7 @@
             </table>
             <figcaption>Peaks are 3-sigma, worst direction. *Nut tension adds about 350 MPa.</figcaption>
           </figure>
+          </div>
         </div>
 
         <div class="row wide">
