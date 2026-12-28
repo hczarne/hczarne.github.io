@@ -171,6 +171,7 @@
     .intro.flip { grid-template-columns: minmax(0, 7.7fr) minmax(0, 4.3fr); column-gap: clamp(28px, 3vw, 44px); }
     .intro p + p { margin-top: 16px; }
     .intro .role + p { margin-top: 20px; }
+    .intro.brief { align-items: start; }
     .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 3.5vw, 56px); margin-top: clamp(36px, 4.5vw, 64px); }
     .specs strong { display: block; color: var(--white); font-size: clamp(34px, 3.5vw, 48px); line-height: 1; margin-bottom: 10px; }
     .specs li { color: var(--soft); line-height: 1.4; text-wrap: balance; }
@@ -289,11 +290,11 @@
 
     <div class="wrap">
       <ul class="roles">
-        <li><div>
+        <li><a href="#nasa-jpl">
           <strong>NASA JPL</strong>
           <span>Mechatronics Intern</span>
           <small>June to August 2026<br>Images not cleared for release</small>
-        </div></li>
+        </a></li>
         <li><a href="#pulse-a">
           <strong>PULSE-A CubeSat</strong>
           <span>Lead Structural Engineer</span>
@@ -316,14 +317,14 @@
     <section class="best wrap" id="best-skill">
       <div>
         <h2>Best skill: taking a part from CAD to finished metal</h2>
-        <p class="lead">I took the PULSE-A bottom frame bracket through every step myself.</p>
+        <p class="lead">An example of a part I took from design to drawing to metal</p>
         <dl class="steps">
           <div><dt>Model</dt><dd>Fusion 360, as part of the full 3U satellite assembly</dd></div>
           <div><dt>Draw</dt><dd>GD&amp;T to ASME Y14.5-2018, with hole positions on my frame drawings held to 0.05 or 0.1 mm</dd></div>
           <div><dt>Machine</dt><dd>Toolpaths in Fusion 360 CAM, then 6 setups on a Tormach 770</dd></div>
           <div><dt>Inspect</dt><dd>Calipers, height gauge, and a <span class="nb">go/no-go</span> thread gauge</dd></div>
         </dl>
-        <p class="lesson">Cutting it taught me something too. The cutout I drew for the electrical inhibit switches had a corner radius too tight to machine easily, and it needed to be larger.</p>
+        <p class="lesson">Cutting this PULSE-A bottom frame bracket taught me something too. The cutout I drew for the electrical inhibit switches had a corner radius too tight to machine easily, and it needed to be larger.</p>
       </div>
       <figure>
         <a class="zoom" href="assets/drawing-102.webp"><img src="assets/drawing-102.webp" width="912" height="707" loading="lazy" alt="Engineering drawing of a square frame bracket, 96 by 96 millimeters plus or minus 0.05, with a hole position tolerance of 0.1 millimeters to datums A, B and C"></a>
@@ -353,8 +354,24 @@
       </div>
     </section>
 
-    <!-- PULSE-A -->
     <div id="projects">
+
+    <!-- NASA JPL -->
+    <section class="project wrap" id="nasa-jpl">
+      <div class="intro brief">
+        <div>
+          <p class="org">June to August 2026</p>
+          <h2>NASA JPL</h2>
+          <p class="role">Mechatronics Intern</p>
+        </div>
+        <div>
+          <p>I redesigned the backing structure of a 240 GHz reflector antenna to make it stronger and easier to manufacture, and used FEA to confirm panel stiffness and the overall structure frequency.</p>
+          <p>I also made the drawings for a 1:1 aluminum model of the full antenna, which was manufactured at JPL. I designed a magnetic preload system to keep consistent tension between the panels, and built a gravity offload system for the panel alignment test, which targets less than 63 microns RMS error.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULSE-A -->
     <section id="pulse-a">
       <div class="orbit">
         <picture>
@@ -393,13 +410,14 @@
         <div class="row">
           <div>
             <h3>A 90 Hz resonance, found and removed</h3>
-            <p>I shook the full 3U model in Ansys Mechanical at NASA’s GEVS protoflight level, 14.1 Grms. The circuit boards and attitude control unit were held only by four 3 mm rods, so the stack swung at 90 Hz. In the linear model, the rods reached about five times the yield strength of common A2-70 stainless steel.</p>
-            <p>I tied the rods to the frame with two aluminum brackets, switched them from steel to titanium, and clamped aluminum spacers between the parts. Then I reran the same load. Three of the four boards now clear the side panels.</p>
+            <p>I simulated random vibration on the full 3U model in Ansys Mechanical at NASA’s GEVS protoflight level, 14.1 Grms. The circuit boards and attitude control unit were held only by four 3 mm rods, so the stack swung at 90 Hz. In the linear model, the rods reached about five times the yield strength of common A2-70 stainless steel.</p>
+            <p>I tied the rods to the frame with two aluminum brackets, switched them from steel to titanium, and clamped aluminum spacers between the parts. Then I reran the same load.</p>
+            <p>Sideways board motion fell from 2.36 mm to 0.05 mm, but the nominal gap to the side panels is only 0.02–0.06 mm, so clearance is still open. Also open: payload box stress (248 MPa, close to <span class="nb">6061-T6</span> yield), ADCS vibration (about 50 Grms, was 26), lengthwise board bending (1.8 mm), and deployable panel stress (686 MPa).</p>
           </div>
           <div class="stack">
             <figure>
               <a class="zoom" href="assets/vibration-mode-shape.webp"><img src="assets/vibration-mode-shape.webp" width="1600" height="895" loading="lazy" alt="Ansys mode shape of the original satellite. The circuit boards inside show red, meaning they move the most, while the frame stays blue"></a>
-              <figcaption>Original design at 92 Hz, motion exaggerated. Red moves most.</figcaption>
+              <figcaption>Original design at about 90 Hz, motion exaggerated. Red moves most.</figcaption>
             </figure>
           <figure>
             <table class="compare">
@@ -408,6 +426,7 @@
                 <tr><th scope="row">First sideways board mode</th><td>90 Hz</td><td>899 Hz</td></tr>
                 <tr><th scope="row">Peak sideways board motion</th><td>2.36 mm</td><td>0.05 mm</td></tr>
                 <tr><th scope="row">Peak stress, rods</th><td>2,359 MPa</td><td>61 MPa*</td></tr>
+                <tr><th scope="row">Peak stress, payload box and other parts</th><td>756 MPa</td><td>248 MPa</td></tr>
                 <tr><th scope="row">Peak stress, frame</th><td>400 MPa</td><td>122 MPa</td></tr>
                 <tr><th scope="row">Satellite mass</th><td>3.549 kg</td><td>3.570 kg</td></tr>
               </tbody>
@@ -474,7 +493,7 @@
         <div class="status">
           <div>
             <h3>In progress</h3>
-            <p>The remaining vibration items: battery board clearance, ADCS vibration, lengthwise board bending, and deployable panel stress. I am also writing the thermal vacuum test procedure for avionics, structures, and payload.</p>
+            <p>I am working through the open vibration items above and writing the thermal vacuum test procedure for avionics, structures, and payload.</p>
           </div>
           <div>
             <h3>Published</h3>
