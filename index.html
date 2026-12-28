@@ -150,6 +150,11 @@
     .pair.plots { align-items: start; }
     .plot { overflow: visible; }
     .plot text { fill: var(--soft); font-size: 13px; }
+    .compare { width: 100%; border-collapse: collapse; }
+    .compare th, .compare td { padding: 13px 0 13px 24px; border-bottom: 1px solid var(--line); color: var(--soft); font-weight: 400; line-height: 1.3; text-align: right; white-space: nowrap; }
+    .compare thead > tr > * { padding-block: 0 10px; color: var(--dim); font-size: 16px; }
+    .compare [scope="row"] { padding-left: 0; text-align: left; white-space: normal; }
+    .compare tbody td:last-child { color: var(--white); font-size: 22px; font-weight: 700; }
     .hint { display: none; }
     .zoom { display: block; cursor: zoom-in; }
     .more { color: var(--orange-text); text-decoration: underline; text-underline-offset: 3px; }
@@ -272,7 +277,7 @@
       <div class="buttons">
         <a class="btn main pdf" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener">
           <svg width="34" height="42" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h18l10 10v28H3zM21 2v10h10M10 21h14M10 28h14M10 35h8"/></svg>
-          <span>View full portfolio<small>PDF, 12 pages</small></span>
+          <span>View full portfolio<small>PDF, 11 pages</small></span>
         </a>
         <a class="btn" href="mailto:henryczarnecki@uchicago.edu">Email</a>
         <a class="btn" href="https://www.linkedin.com/in/henry-czarnecki-11759829b" target="_blank" rel="noopener">LinkedIn</a>
@@ -284,7 +289,7 @@
         <li><div>
           <strong>NASA JPL</strong>
           <span>Mechatronics Intern</span>
-          <small>June to August 2026<br>Work not cleared for release</small>
+          <small>June to August 2026<br>Images not cleared for release</small>
         </div></li>
         <li><a href="#pulse-a">
           <strong>PULSE-A CubeSat</strong>
@@ -293,7 +298,7 @@
         </a></li>
         <li><a href="#zhong-lab">
           <strong>Zhong Quantum Lab</strong>
-          <span>Undergraduate Researcher</span>
+          <span>Research Assistant</span>
           <small>March 2025 to June 2026</small>
         </a></li>
         <li><a href="#pascal-2">
@@ -366,19 +371,40 @@
         <div class="row">
           <div>
             <h3>The whole satellite in one model</h3>
-            <p>I built and maintain the integrated 3U model: the Gran Systems frame, vendor parts, and the avionics and payload teams’ designs. I also designed the battery board plate, sensor mounts, and payload box.</p>
+            <p>I built and maintain the integrated 3U model: the Gran Systems frame, vendor parts, and the avionics and payload teams’ designs. I also designed the frame modifications, sensor mounts, and payload box.</p>
             <p>What drove the layout:</p>
             <ul>
               <li>Optical aperture faces the ground during passes</li>
               <li>Magnetometer sits on a boom, away from torquer and battery currents</li>
               <li>Fiber amplifier and laser driver mount to the frame to shed heat</li>
               <li>Star tracker keeps a clear view past the deployed panels</li>
-              <li>Connectors face the removable side panel, so harnesses reconnect without unstacking</li>
+              <li>Connectors face removable side panels, so harnesses reconnect without unstacking</li>
             </ul>
           </div>
           <figure>
             <a class="zoom" href="assets/pulse-a-stack.webp"><img src="assets/pulse-a-stack.webp" width="1030" height="860" loading="lazy" alt="Labeled model of the satellite stack: antenna, sensors, batteries, power board, attitude control core, interface board, computer, payload controller and optical payload"></a>
             <figcaption class="hint">Tap to enlarge</figcaption>
+          </figure>
+        </div>
+
+        <div class="row">
+          <div>
+            <h3>A 90 Hz resonance, found and removed</h3>
+            <p>I shook the full 3U model in Ansys Mechanical at NASA’s GEVS protoflight level, 14.1 Grms. The circuit boards and attitude control unit were held only by four 3 mm rods, so the stack swung at 90 Hz. In the linear model, the rods reached about five times the yield strength of common A2-70 stainless steel.</p>
+            <p>I tied the rods to the frame with two aluminum brackets, switched them from steel to titanium, and clamped aluminum spacers between the parts. Then I reran the same load. Three of the four boards now clear the side panels.</p>
+          </div>
+          <figure>
+            <table class="compare">
+              <thead><tr><td></td><th scope="col">Baseline</th><th scope="col">Redesign</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">First sideways board mode</th><td>90 Hz</td><td>899 Hz</td></tr>
+                <tr><th scope="row">Peak sideways board motion</th><td>2.36 mm</td><td>0.05 mm</td></tr>
+                <tr><th scope="row">Peak stress, rods</th><td>2,359 MPa</td><td>61 MPa*</td></tr>
+                <tr><th scope="row">Peak stress, frame</th><td>400 MPa</td><td>122 MPa</td></tr>
+                <tr><th scope="row">Satellite mass</th><td>3.549 kg</td><td>3.570 kg</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Peaks are 3-sigma, worst direction. *Nut tension adds about 350 MPa.</figcaption>
           </figure>
         </div>
 
@@ -411,9 +437,10 @@
 
         <div class="row">
           <div>
-            <h3>Lens tolerances set by simulation</h3>
+            <h3>Lens misalignment caught in simulation</h3>
             <p>A steering mirror with ±0.7° of range has to absorb pointing error, assembly misalignment, and thermal shift together.</p>
-            <p>I wrote a 100-trial Monte Carlo model in MATLAB. It moves each lens within its drawing tolerance (±0.05 mm, ±0.1° tilt), adds thermal shift over an 80 °C range, and solves for the mirror command that recenters the beam. Critical lens mounts got tighter tolerances as a result.</p>
+            <p>I wrote a 100-trial Monte Carlo model in MATLAB. It moves each lens within its drawing tolerance (±0.05 mm, ±0.1° tilt), adds thermal shift over an 80 °C range, and solves for the mirror command that recenters the beam. That works in the median trial, but the worst trial saturates the mirror and the beam stays off center.</p>
+            <p>So I designed a mechanism to center the lenses in the mounts and calibrate the boresight during assembly, to account for machining tolerances.</p>
           </div>
           <div class="pair plots">
             <figure>
@@ -438,7 +465,7 @@
         <div class="status">
           <div>
             <h3>In progress</h3>
-            <p>ANSYS Mechanical structural model covering modal, static, and random vibration, plus the thermal vacuum test procedure for avionics, structures, and payload.</p>
+            <p>The remaining vibration items: battery board clearance, ADCS vibration, lengthwise board bending, and deployable panel stress. I am also writing the thermal vacuum test procedure for avionics, structures, and payload.</p>
           </div>
           <div>
             <h3>Published</h3>
@@ -454,7 +481,7 @@
         <div>
           <p class="org">University of Chicago</p>
           <h2>Zhong Quantum Lab</h2>
-          <p class="role">Undergraduate Researcher</p>
+          <p class="role">Research Assistant</p>
           <p>I worked with two graduate students on quantum transduction, which converts signals between microwave and optical frequencies. The goal was 70% efficiency.</p>
           <p>I designed a copper cavity that supports both kinds of signal in one geometry, then machined it from OFHC copper on the lab’s Tormach. Swappable spacers tune the microwave mode, and the laser’s 2 THz sweep covers coarse optical tuning.</p>
         </div>
@@ -499,14 +526,14 @@
           <p class="org">UChicago Space Program</p>
           <h2>PASCAL 2</h2>
           <p class="role">Structures Responsible Engineer</p>
-          <p>A balloon payload for NASA’s High Altitude Student Platform that collects stratospheric particles, 300 nm to 10 µm, for lab analysis. Proposal submitted November 2026, with flight readiness in July 2027.</p>
+          <p>A balloon payload for NASA’s High Altitude Student Platform that collects stratospheric particles, 300 nm to 10 µm, for lab analysis. The proposal was accepted in December 2026, with flight readiness in July 2027.</p>
           <p>I designed the 6061 aluminum square-tube frame, with <span class="nb">X-pattern</span> side braces and countersunk M5 joints. It carries the pump block, manifold, MOUDI impactor, POPS particle spectrometer, and avionics.</p>
         </div>
       </div>
       <ul class="specs">
         <li><strong>10 g and 5 g</strong>Vertical and horizontal shock it must survive while staying attached to its mounting plate</li>
-        <li><strong>98 N</strong>Tension in the worst bolt under those loads, with the frame bolted down at 8 points</li>
-        <li><strong>2 kg</strong>Allocation for mounting hardware, inside a 20 kg limit for the whole payload</li>
+        <li><strong>245 N</strong>Average load on each of the 8 mounting bolts at the 20 kg class limit and 10 g vertical shock. First-order estimate, overturning not included</li>
+        <li><strong>2 kg</strong>Allocation for mounting hardware, now estimated at 1.5 kg, inside a 20 kg limit for the whole payload</li>
       </ul>
     </section>
     </div>
@@ -520,7 +547,7 @@
         <div><dt>GD&amp;T, ASME Y14.5-2018</dt><dd>PULSE-A frame bracket, rail, and panel drawings</dd></div>
         <div><dt>Precision tolerancing</dt><dd>Monte Carlo model for the PULSE-A lenses, copper spacers held to ±0.05 mm</dd></div>
         <div><dt>Thermal-mechanical design</dt><dd>Cavity sized for cooldown to 0.4 K, lens shift modeled over an 80 °C range</dd></div>
-        <div><dt>ANSYS Mechanical</dt><dd>PULSE-A modal, static, and random vibration model, in progress</dd></div>
+        <div><dt>Ansys Mechanical</dt><dd>PULSE-A modal, static, and random vibration analysis, and the redesign that removed a 90 Hz resonance</dd></div>
         <div><dt>NX and Nastran</dt><dd>NASA JPL</dd></div>
         <div><dt>MATLAB and Python</dt><dd>Optical tolerance model, laser and magnetic field control scripts</dd></div>
       </dl>
@@ -535,7 +562,7 @@
         <div class="buttons">
           <a class="btn main pdf" href="Henry%20C%20Engineering%20Portfolio.pdf" target="_blank" rel="noopener">
             <svg width="34" height="42" viewBox="0 0 34 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h18l10 10v28H3zM21 2v10h10M10 21h14M10 28h14M10 35h8"/></svg>
-            <span>View full portfolio<small>PDF, 12 pages</small></span>
+            <span>View full portfolio<small>PDF, 11 pages</small></span>
           </a>
           <a class="btn" href="https://www.linkedin.com/in/henry-czarnecki-11759829b" target="_blank" rel="noopener">LinkedIn</a>
         </div>
