@@ -140,10 +140,8 @@
 
     /* Text beside a figure */
     .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4.5vw, 72px); padding-block: clamp(44px, 4.8vw, 68px); border-bottom: 1px solid var(--line); align-items: center; }
-    .row.wide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
-    .row.wide figure { grid-column: 1 / -1; }
+    .row.small { grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr); }
     .row h3 + p, .row p + p, .row p + ul { margin-top: 14px; }
-    .row.wide h3 + p { margin-top: 2px; }
     .row li { position: relative; padding-left: 20px; margin-top: 8px; color: var(--soft); line-height: 1.4; }
     .row li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 2px; background: var(--orange); }
     .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: end; }
@@ -223,13 +221,11 @@
       header .go { margin-left: auto; }
     }
     @media (max-width: 859px) {
-      .best, .row, .row.wide, .intro, .intro.flip { grid-template-columns: minmax(0, 1fr); }
+      .best, .row, .row.small, .intro, .intro.flip { grid-template-columns: minmax(0, 1fr); }
       .best > figure { margin-top: 40px; }
       .parts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .intro.flip > figure { order: 2; }
       .intro > figure .cavity { max-width: min(460px, 100%); margin-inline: auto; }
-      .row.wide { row-gap: 14px; }
-      .row.wide figure { margin-top: 14px; }
       .hint { display: block; }
       .contact { display: grid; }
       .contact .art { order: 2; position: static; transform: none; width: 100%; margin-top: 48px; }
@@ -436,12 +432,14 @@
           </div>
         </div>
 
-        <div class="row wide">
-          <h3>Interface conflicts caught before fabrication</h3>
-          <p>I mapped every connector, power path, and data line between the electronics stack, the payload box, and external hardware. The map exposed remove-before-flight connectors that would have faced walls, and missing pass-throughs for the fiber amplifier layer.</p>
+        <div class="row small">
+          <div>
+            <h3>Interface conflicts caught before fabrication</h3>
+            <p>I mapped every connector, power path, and data line between the electronics stack, the payload box, and external hardware. The map exposed remove-before-flight connectors that would have faced walls, and missing pass-throughs for the fiber amplifier layer.</p>
+          </div>
           <figure>
             <a class="zoom" href="assets/pulse-a-interfaces.webp"><img src="assets/pulse-a-interfaces.webp" width="2048" height="1186" loading="lazy" alt="Interface map linking antennas, solar panels, inhibits and sensors to the PC/104 stack, and the stack to the lasers, mirror and detector in the payload box"></a>
-            <figcaption class="hint">Tap to enlarge</figcaption>
+            <figcaption>Interface map, click to enlarge</figcaption>
           </figure>
         </div>
 
